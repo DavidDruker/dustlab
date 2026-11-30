@@ -29,7 +29,6 @@ const state = {
   photos: { before: null, after: null },
   roi: null,
   ref: null,
-  threshold: null, // null = automatic
   mode: null, // "roi" | "ref" while the user is drawing a box
   drag: null,
   result: null,
@@ -123,7 +122,7 @@ function compute() {
         afterHeight: after.height,
         roi: state.roi,
         ref: state.ref,
-        threshold: state.threshold,
+        threshold: null, // always automatic on this page (Otsu on the BEFORE photo)
         label: labelFrom(before.name),
         beforeFile: before.name,
         afterFile: after.name,
@@ -260,13 +259,6 @@ function renderTools() {
   if (!ready) return;
   $("draw-roi").classList.toggle("active", state.mode === "roi");
   $("draw-ref").classList.toggle("active", state.mode === "ref");
-  const auto = state.threshold === null;
-  const shown = state.result ? Math.round(state.result.threshold) : state.threshold ?? 0;
-  $("threshold-range").disabled = auto;
-  $("threshold-number").disabled = auto;
-  $("threshold-range").value = shown;
-  $("threshold-number").value = shown;
-
   let hint;
   if (state.mode === "roi") hint = "Drag a box on either photo around the test area. Leave out tape, table edges and the gray card: anything bright inside the box is counted as dust.";
   else if (state.mode === "ref") hint = "Drag a box inside something gray that did not change between the photos (a gray card or a clean strip of paper). The AFTER photo is rescaled until it matches.";
@@ -299,7 +291,6 @@ function renderResults() {
 
   $("stat-area").textContent = `${fmt(r.areaRemovedPct)}%`;
   $("stat-threshold").textContent = fmt(r.threshold, 0);
-  $("stat-threshold-label").textContent = r.thresholdSource === "manual" ? "threshold (set by hand)" : "threshold (automatic, from BEFORE)";
   $("stat-sweep").textContent = `${fmt(r.sweepBrightnessSpan)} pts`;
   $("stat-ref").textContent = r.ref ? `×${r.refScale.toFixed(3)}` : "not used";
 
@@ -463,13 +454,6 @@ function wirePanel(which) {
   attachDrawing(which);
 }
 
-function setThreshold(value) {
-  const n = Math.max(0, Math.min(254, Math.round(Number(value))));
-  if (Number.isNaN(n)) return;
-  state.threshold = n;
-  compute();
-}
-
 function init() {
   wirePanel("before");
   wirePanel("after");
@@ -486,12 +470,6 @@ function init() {
     state.mode = null;
     compute();
   });
-  $("auto-threshold").addEventListener("change", (event) => {
-    state.threshold = event.target.checked ? null : Math.round(state.result ? state.result.threshold : 128);
-    compute();
-  });
-  $("threshold-range").addEventListener("input", (event) => setThreshold(event.target.value));
-  $("threshold-number").addEventListener("change", (event) => setThreshold(event.target.value));
   $("download-diag").addEventListener("click", downloadDiagnostics);
   $("download-csv").addEventListener("click", downloadCsv);
   document.addEventListener("keydown", (event) => {

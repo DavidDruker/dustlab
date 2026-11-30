@@ -64,10 +64,6 @@
         <button type="button" id="draw-roi">Mark test area</button>
         <button type="button" id="draw-ref">Mark gray patch</button>
         <button type="button" id="clear-boxes" class="quiet">Clear marks</button>
-        <span class="spacer"></span>
-        <label class="check"><input type="checkbox" id="auto-threshold" checked> Automatic threshold</label>
-        <input type="range" id="threshold-range" min="0" max="254" step="1" disabled aria-label="Threshold">
-        <input type="number" id="threshold-number" min="0" max="254" step="1" disabled aria-label="Threshold value">
       </div>
       <p id="tool-hint" class="note"></p>
     </section>
@@ -84,7 +80,7 @@
 
       <div class="stats">
         <div class="stat"><div class="stat-value" id="stat-area">--</div><div class="stat-label">removed by area measure</div></div>
-        <div class="stat"><div class="stat-value" id="stat-threshold">--</div><div class="stat-label" id="stat-threshold-label">threshold</div></div>
+        <div class="stat"><div class="stat-value" id="stat-threshold">--</div><div class="stat-label">threshold (automatic, from BEFORE)</div></div>
         <div class="stat"><div class="stat-value" id="stat-sweep">--</div><div class="stat-label">movement when threshold changes ±20%</div></div>
         <div class="stat"><div class="stat-value" id="stat-ref">--</div><div class="stat-label">gray-patch correction</div></div>
       </div>

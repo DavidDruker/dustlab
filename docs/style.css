@@ -137,10 +137,6 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .tools { margin: 18px 0 0; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
 .tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.spacer { flex: 1; }
-.check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-#threshold-range { width: 140px; accent-color: var(--accent); }
-#threshold-number { width: 68px; padding: 5px 6px; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
 
 .results { margin: 22px 0 0; }
 
@@ -184,5 +180,4 @@ footer p { margin: 0 0 6px; max-width: 90ch; }
 @media (max-width: 720px) {
   .photos { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spacer { flex-basis: 100%; height: 0; }
 }
