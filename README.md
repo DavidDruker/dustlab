@@ -2,7 +2,7 @@
 
 Measures how much dust a cleaning method removed, from a BEFORE and an AFTER photo of white dust (cornstarch) on black paper. Built for an ESC101 Praxis proxy test comparing sticky putty and a lint roller against a broom-and-dustpan baseline.
 
-**Web page (no install): __LIVE_URL__**
+**Web page (no install): https://daviddruker.github.io/dustlab/**
 
 Drop in the two photos and read the percent removed. Photos are analysed in the browser and are not uploaded.
 
