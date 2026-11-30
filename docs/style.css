@@ -122,6 +122,7 @@ button.link { padding: 0; border: 0; background: none; color: var(--muted); text
 .solve-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; }
 .solve-row .note { margin: 0; }
 button.primary { padding: 12px 34px; font-size: 18px; font-weight: 650; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.reset { padding: 12px 22px; font-size: 16px; }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .note { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 80ch; }
@@ -168,7 +169,6 @@ table { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-nu
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
 th:first-child, td:first-child { text-align: left; }
 thead th { font-size: 13px; font-weight: 600; color: var(--muted); }
-tr.nominal td { font-weight: 650; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 

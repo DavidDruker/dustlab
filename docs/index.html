@@ -54,6 +54,7 @@
 
     <div class="solve-row">
       <button type="button" id="solve" class="primary" disabled>Solve</button>
+      <button type="button" id="reset" class="quiet reset" disabled>Reset</button>
       <span id="solve-hint" class="note">Add both photos, then press Solve.</span>
     </div>
 
@@ -94,15 +95,6 @@
           <tbody id="numbers"></tbody>
         </table>
         <p class="note">Area counts how many pixels are dust. Brightness amount also counts how bright they are, so it follows the amount of dust when dust is smeared thin or piled up. Neither is grams: that needs the calibration step in the command-line tool.</p>
-      </details>
-
-      <details>
-        <summary>Threshold sensitivity</summary>
-        <table>
-          <thead><tr><th>Threshold change</th><th>Threshold</th><th>Removed, area</th><th>Removed, brightness</th></tr></thead>
-          <tbody id="sweep"></tbody>
-        </table>
-        <p class="note">If these rows barely differ, the answer does not depend on the exact threshold. If they differ by more than 5 points, report the range instead of one number.</p>
       </details>
 
       <div class="actions">

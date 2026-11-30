@@ -284,7 +284,7 @@ function judge(b, a, areaRemoved, brightnessRemoved, sweepSpan, film, outside, h
     }
   }
   if (!Number.isNaN(film) && film > L.HIDDEN_FILM_POINTS) {
-    add("THIN_FILM", `Faint dust below the threshold in AFTER is worth about ${f(film, 0)} points of percent removed, so the reported number is probably too high. Check the threshold sensitivity table; a lower threshold can be tried with the command-line tool.`);
+    add("THIN_FILM", `Faint dust below the threshold in AFTER is worth about ${f(film, 0)} points of percent removed, so the reported number is probably too high. A lower threshold can be tried with the command-line tool.`);
   }
   if (!Number.isNaN(sweepSpan) && sweepSpan > L.SWEEP_POINTS) {
     add("SWEEP_UNSTABLE", `Percent removed (brightness) moves ${f(sweepSpan)} points when the threshold changes by +/-20%. The result depends on the threshold choice; report the range, not one number.`);

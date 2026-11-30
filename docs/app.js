@@ -249,6 +249,7 @@ function renderTools() {
   const loaded = ["before", "after"].filter((which) => state.photos[which]).length;
   const ready = loaded === 2;
   $("solve").disabled = !state.result;
+  $("reset").disabled = loaded === 0;
   let solveHint = "";
   if (loaded === 0) solveHint = "Add both photos, then press Solve.";
   else if (loaded === 1) solveHint = `Now add the ${state.photos.before ? "AFTER" : "BEFORE"} photo.`;
@@ -323,22 +324,36 @@ function renderResults() {
     ["Paper level (0 to 255)", fmt(r.before.paperLevel), fmt(r.after.paperLevel)],
     ["Near-white pixels (%)", fmt(r.before.nearWhitePct, 2), fmt(r.after.nearWhitePct, 2)],
   ]);
-  fillTable(
-    $("sweep"),
-    r.sweep.map((row) => [`${row.offsetPct > 0 ? "+" : ""}${row.offsetPct}%`, fmt(row.threshold), `${fmt(row.areaRemovedPct)}%`, `${fmt(row.brightnessRemovedPct)}%`]),
-    r.sweep.findIndex((row) => row.offsetPct === 0)
-  );
 }
 
-function fillTable(body, rows, nominalIndex = -1) {
+function fillTable(body, rows) {
   body.replaceChildren(
-    ...rows.map((cells, index) => {
+    ...rows.map((cells) => {
       const tr = document.createElement("tr");
-      if (index === nominalIndex) tr.className = "nominal";
       tr.append(...cells.map((text) => Object.assign(document.createElement("td"), { textContent: text })));
       return tr;
     })
   );
+}
+
+// Back to the empty page, ready for the next pair of photos.
+function resetAll() {
+  state.photos = { before: null, after: null };
+  state.roi = null;
+  state.ref = null;
+  state.mode = null;
+  state.drag = null;
+  state.solved = false;
+  for (const which of ["before", "after"]) {
+    const el = panel(which);
+    el.querySelector(".file-name").textContent = "";
+    el.querySelector(".drop").hidden = false;
+    el.querySelector(".replace").hidden = true;
+    el.querySelector(".stage").classList.remove("has-photo");
+    canvasOf(which).hidden = true;
+  }
+  compute();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // --- downloads ---------------------------------------------------------------
@@ -462,6 +477,7 @@ function init() {
     compute();
     $("results").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  $("reset").addEventListener("click", resetAll);
   $("draw-roi").addEventListener("click", () => setMode("roi"));
   $("draw-ref").addEventListener("click", () => setMode("ref"));
   $("clear-boxes").addEventListener("click", () => {
