@@ -33,6 +33,7 @@ const state = {
   mode: null, // "roi" | "ref" while the user is drawing a box
   drag: null,
   result: null,
+  solved: false, // the result and the red overlay appear only after Solve is pressed
 };
 
 const $ = (id) => document.getElementById(id);
@@ -67,7 +68,7 @@ async function loadPhoto(which, blob, name) {
   }
   state.photos[which] = photo;
   const el = panel(which);
-  el.querySelector(".file-name").textContent = scale < 1 ? `${name} (analysed at ${width}×${height}, reduced from ${bitmap.width}×${bitmap.height})` : `${name} (${width}×${height})`;
+  el.querySelector(".file-name").textContent = scale < 1 ? `${name} (analysed at ${width}×${height}, reduced from ${photo.originalWidth}×${photo.originalHeight})` : `${name} (${width}×${height})`;
   el.querySelector(".drop").hidden = true;
   el.querySelector(".replace").hidden = false;
   el.querySelector(".stage").classList.add("has-photo");
@@ -81,6 +82,7 @@ async function loadFile(which, file) {
   if (!file) return;
   await guarded(async () => {
     await loadPhoto(which, file, file.name);
+    state.solved = false; // a new photo needs a new Solve
     compute();
   });
 }
@@ -146,7 +148,7 @@ function compose(which) {
   if (!photo) return;
   const { width, height, gray } = photo;
   const pixels = new Uint8ClampedArray(photo.imageData.data);
-  const r = state.result;
+  const r = state.solved ? state.result : null; // before Solve the photo is shown untouched
   if (r) {
     const [x0, y0, w, h] = r.roi || [0, 0, width, height];
     const scale = which === "after" ? r.refScale : 1;
@@ -245,7 +247,15 @@ function setMode(mode) {
 // --- rendering ---------------------------------------------------------------
 
 function renderTools() {
-  const ready = Boolean(state.photos.before && state.photos.after);
+  const loaded = ["before", "after"].filter((which) => state.photos[which]).length;
+  const ready = loaded === 2;
+  $("solve").disabled = !state.result;
+  let solveHint = "";
+  if (loaded === 0) solveHint = "Add both photos, then press Solve.";
+  else if (loaded === 1) solveHint = `Now add the ${state.photos.before ? "AFTER" : "BEFORE"} photo.`;
+  else if (!state.result) solveHint = "These two photos cannot be compared. See the message below.";
+  else if (!state.solved) solveHint = "Both photos are in. Press Solve for the percent cleaned.";
+  $("solve-hint").textContent = solveHint;
   $("tools").hidden = !ready;
   if (!ready) return;
   $("draw-roi").classList.toggle("active", state.mode === "roi");
@@ -267,7 +277,7 @@ function renderTools() {
 }
 
 function renderResults() {
-  const r = state.result;
+  const r = state.solved ? state.result : null;
   $("results").hidden = !r;
   if (!r) return;
 
@@ -463,6 +473,11 @@ function setThreshold(value) {
 function init() {
   wirePanel("before");
   wirePanel("after");
+  $("solve").addEventListener("click", () => {
+    state.solved = true;
+    compute();
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("draw-roi").addEventListener("click", () => setMode("roi"));
   $("draw-ref").addEventListener("click", () => setMode("ref"));
   $("clear-boxes").addEventListener("click", () => {

@@ -119,6 +119,11 @@ button.quiet { background: transparent; color: var(--ink); border-color: var(--l
 button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 button.link { padding: 0; border: 0; background: none; color: var(--muted); text-decoration: underline; font-size: 13px; }
 
+.solve-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; }
+.solve-row .note { margin: 0; }
+button.primary { padding: 12px 34px; font-size: 18px; font-weight: 650; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
 .note { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 80ch; }
 
 .error {
