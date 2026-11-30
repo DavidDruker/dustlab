@@ -33,7 +33,6 @@ const state = {
   mode: null, // "roi" | "ref" while the user is drawing a box
   drag: null,
   result: null,
-  example: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -80,35 +79,10 @@ async function loadPhoto(which, blob, name) {
 
 async function loadFile(which, file) {
   if (!file) return;
-  setExample(null);
   await guarded(async () => {
     await loadPhoto(which, file, file.name);
     compute();
   });
-}
-
-async function loadExample(example) {
-  await guarded(async () => {
-    const [before, after] = await Promise.all([example.before, example.after].map(async (path) => (await fetch(`samples/${path}`)).blob()));
-    await loadPhoto("before", before, example.before);
-    await loadPhoto("after", after, example.after);
-    state.roi = example.roi;
-    state.ref = null;
-    state.threshold = null;
-    $("auto-threshold").checked = true;
-    setExample(example);
-    compute();
-  });
-}
-
-function setExample(example) {
-  state.example = example;
-  for (const button of $("example-buttons").querySelectorAll("button")) {
-    button.classList.toggle("active", Boolean(example) && button.dataset.name === example.name);
-  }
-  const note = $("example-note");
-  note.hidden = !example;
-  if (example) note.textContent = `${example.description} True mass removed in this synthetic pair: ${example.true_removed_pct.toFixed(1)}%.`;
 }
 
 async function guarded(action) {
@@ -486,22 +460,6 @@ function setThreshold(value) {
   compute();
 }
 
-async function loadExamples() {
-  try {
-    const examples = await (await fetch("samples/samples.json")).json();
-    for (const example of examples) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = example.title;
-      button.dataset.name = example.name;
-      button.addEventListener("click", () => loadExample(example));
-      $("example-buttons").append(button);
-    }
-  } catch {
-    document.querySelector(".examples").hidden = true; // opened from a file, or samples missing
-  }
-}
-
 function init() {
   wirePanel("before");
   wirePanel("after");
@@ -533,7 +491,6 @@ function init() {
     $("repo-link").href = `https://github.com/${host[1]}/${repo}#readme`;
     $("repo-link").hidden = false;
   }
-  loadExamples();
 }
 
 init();

@@ -103,9 +103,6 @@ main, footer { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .drop-title { font-weight: 600; }
 .drop-sub { font-size: 14px; color: #a8a49b; }
 
-.examples { margin: 14px 0 6px; font-size: 14px; }
-.examples-label { color: var(--muted); margin-right: 6px; }
-
 button {
   font: inherit;
   font-size: 14px;
@@ -118,11 +115,9 @@ button {
 }
 button:hover { opacity: 0.88; }
 button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-button.quiet, .examples button { background: transparent; color: var(--ink); border-color: var(--line); }
+button.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 button.link { padding: 0; border: 0; background: none; color: var(--muted); text-decoration: underline; font-size: 13px; }
-.examples button { margin: 0 4px 6px 0; padding: 4px 10px; }
-.examples button.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 .note { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 80ch; }
 
@@ -182,7 +177,7 @@ footer p { margin: 0 0 6px; max-width: 90ch; }
 [hidden] { display: none !important; }
 
 @media (max-width: 720px) {
-  .photos { grid-template-columns: 1fr; }
+  .photos { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spacer { flex-basis: 100%; height: 0; }
 }
