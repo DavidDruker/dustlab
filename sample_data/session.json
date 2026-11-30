@@ -1,0 +1,17 @@
+{
+  "roi": [
+    40,
+    10,
+    350,
+    280
+  ],
+  "ref": [
+    10,
+    10,
+    20,
+    20
+  ],
+  "threshold": null,
+  "calib": null,
+  "align": false
+}

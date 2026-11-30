@@ -1,0 +1,10 @@
+method,measure,n,mean_pct,sd_pct,min_pct,max_pct,trials,trials_with_flags
+baseline,brightness_removed_pct,3,3.34,1.56,2.08,5.07,3,0
+baseline,area_removed_pct,3,3.33,1.51,2.04,5.00,3,0
+baseline,mass_removed_pct,3,3.33,1.56,2.07,5.07,3,0
+putty,brightness_removed_pct,3,80.99,18.25,59.99,92.97,3,1
+putty,area_removed_pct,3,27.65,110.56,-100.00,92.96,3,1
+putty,mass_removed_pct,3,80.98,18.25,59.98,92.96,3,1
+roller,brightness_removed_pct,3,76.99,4.62,71.96,81.05,3,1
+roller,area_removed_pct,3,80.32,2.10,77.96,81.99,3,1
+roller,mass_removed_pct,3,76.98,4.63,71.94,81.04,3,1

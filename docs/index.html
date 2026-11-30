@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dustlab: percent of dust removed, from two photos</title>
+  <meta name="description" content="Drop a BEFORE and an AFTER photo of dust on black paper and get the percent removed. Runs in your browser; photos are not uploaded.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">dustlab</span>
+    <a id="repo-link" class="top-link" hidden>Methods, limits and source</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>How much dust did it remove?</h1>
+      <p>Add one photo taken before cleaning and one taken after, from the same fixed camera. The page finds the white dust on the black paper in both and reports the percent removed. Photos are analysed in your browser and never uploaded.</p>
+    </section>
+
+    <section class="photos" aria-label="Photos">
+      <div class="photo" data-which="before">
+        <div class="photo-head">
+          <h2>Before</h2>
+          <span class="file-name"></span>
+          <button type="button" class="link replace" hidden>Replace</button>
+        </div>
+        <div class="stage">
+          <canvas hidden aria-label="Before photo with detected dust in red"></canvas>
+          <label class="drop">
+            <input type="file" accept="image/*">
+            <span class="drop-title">Add the BEFORE photo</span>
+            <span class="drop-sub">Drop it here or click to choose</span>
+          </label>
+        </div>
+      </div>
+      <div class="photo" data-which="after">
+        <div class="photo-head">
+          <h2>After</h2>
+          <span class="file-name"></span>
+          <button type="button" class="link replace" hidden>Replace</button>
+        </div>
+        <div class="stage">
+          <canvas hidden aria-label="After photo with detected dust in red"></canvas>
+          <label class="drop">
+            <input type="file" accept="image/*">
+            <span class="drop-title">Add the AFTER photo</span>
+            <span class="drop-sub">Drop it here or click to choose</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="examples" aria-label="Examples">
+      <span class="examples-label">No photos yet? Try a synthetic example:</span>
+      <span id="example-buttons"></span>
+      <p id="example-note" class="note" hidden></p>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="tools" class="tools" hidden aria-label="Settings">
+      <div class="tool-row">
+        <button type="button" id="draw-roi">Mark test area</button>
+        <button type="button" id="draw-ref">Mark gray patch</button>
+        <button type="button" id="clear-boxes" class="quiet">Clear marks</button>
+        <span class="spacer"></span>
+        <label class="check"><input type="checkbox" id="auto-threshold" checked> Automatic threshold</label>
+        <input type="range" id="threshold-range" min="0" max="254" step="1" disabled aria-label="Threshold">
+        <input type="number" id="threshold-number" min="0" max="254" step="1" disabled aria-label="Threshold value">
+      </div>
+      <p id="tool-hint" class="note"></p>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="headline">
+        <div class="big"><span id="pct">--</span><span class="unit">%</span></div>
+        <div class="big-side">
+          <div class="big-label">of the dust removed <span class="measure-name">brightness measure</span></div>
+          <div id="verdict" class="verdict"></div>
+          <div id="caution" class="caution" hidden></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-value" id="stat-area">--</div><div class="stat-label">removed by area measure</div></div>
+        <div class="stat"><div class="stat-value" id="stat-threshold">--</div><div class="stat-label" id="stat-threshold-label">threshold</div></div>
+        <div class="stat"><div class="stat-value" id="stat-sweep">--</div><div class="stat-label">movement when threshold changes ±20%</div></div>
+        <div class="stat"><div class="stat-value" id="stat-ref">--</div><div class="stat-label">gray-patch correction</div></div>
+      </div>
+
+      <div id="flags" class="flags"></div>
+
+      <details open>
+        <summary>Before and after in numbers</summary>
+        <table>
+          <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+          <tbody id="numbers"></tbody>
+        </table>
+        <p class="note">Area counts how many pixels are dust. Brightness amount also counts how bright they are, so it follows the amount of dust when dust is smeared thin or piled up. Neither is grams: that needs the calibration step in the command-line tool.</p>
+      </details>
+
+      <details>
+        <summary>Threshold sensitivity</summary>
+        <table>
+          <thead><tr><th>Threshold change</th><th>Threshold</th><th>Removed, area</th><th>Removed, brightness</th></tr></thead>
+          <tbody id="sweep"></tbody>
+        </table>
+        <p class="note">If these rows barely differ, the answer does not depend on the exact threshold. If they differ by more than 5 points, report the range instead of one number.</p>
+      </details>
+
+      <div class="actions">
+        <button type="button" id="download-diag">Download diagnostics image</button>
+        <button type="button" id="download-csv" class="quiet">Download result row (CSV)</button>
+      </div>
+      <p class="note">Before using a number, look at the photos above: the red overlay must match the dust you can see. Red on glare, tape or the gray card means the number is wrong.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>The brightness measure is an index, not a mass. It was checked against synthetic images with known truth, not against weighed dust. One camera setup only; cornstarch only approximates household dust.</p>
+    <p id="version"></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

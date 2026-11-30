@@ -1,0 +1,6 @@
+numpy
+pillow
+matplotlib
+pytest
+# Optional: only improves --align (sub-pixel camera-shift correction).
+# opencv-python

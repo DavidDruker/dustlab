@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "params": {
+    "width": 400,
+    "height": 300,
+    "coverage": 0.04,
+    "brightness": 150.0,
+    "paper": 20.0,
+    "remove": 0.78,
+    "smear": 1.0,
+    "clump": 1.0,
+    "drift": 1.0,
+    "glare": 0,
+    "noise": 2.0,
+    "shift": [
+      0,
+      0
+    ],
+    "jpeg": null,
+    "texture": 0.0,
+    "ref_patch": true,
+    "seed": 106
+  },
+  "roi": [
+    40,
+    10,
+    350,
+    280
+  ],
+  "ref": [
+    10,
+    10,
+    20,
+    20
+  ],
+  "true_removed_pct": 77.95918367346938,
+  "true_mass_before_g": 0.2,
+  "true_mass_after_g": 0.044081632653061226,
+  "true_area_before_pct": 4.0,
+  "true_area_after_pct": 0.8816326530612245,
+  "clipped_pixels_pct": 0.0
+}
